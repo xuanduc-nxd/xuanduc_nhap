@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐕 Anh Đức Đẹp Zaii 🐕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #ffd700;
+      --pink: #ff6b9d;
+      --pink-deep: #c9184a;
+      --purple: #7c3aed;
+      --blue: #2563eb;
+      --bg1: #ff85a2;
+      --bg2: #ff6b9d;
+      --bg3: #e84393;
+      --text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.12) 0%, transparent 55%),
+                  radial-gradient(ellipse at 70% 80%, rgba(0, 0, 0, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── Floating dogs background ── */
+    #dog-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-dog {
+      position: absolute;
+      font-size: var(--size, 2rem);
+      opacity: var(--opacity, 0.35);
+      animation: floatDog var(--dur, 8s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+      user-select: none;
+    }
+
+    @keyframes floatDog {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      25% { transform: translate(20px, -30px) rotate(10deg) scale(1.1); }
+      50% { transform: translate(-15px, -50px) rotate(-8deg) scale(0.95); }
+      75% { transform: translate(25px, -20px) rotate(5deg) scale(1.05); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 157, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.7); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-2deg); }
+      40% { transform: translateX(8px) rotate(2deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes spin-dog {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── Fireworks canvas ── */
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      display: none;
+    }
+
+    #fireworks.active { display: block; }
+
+    /* ── Screens ── */
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 2rem;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95);
+      visibility: hidden;
+    }
+
+    .screen h2 {
+      color: #fff;
+      text-shadow: var(--text-shadow);
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ── Welcome screen ── */
+    #welcome {
+      text-align: center;
+      gap: 1.5rem;
+    }
+
+    .hero-dog {
+      font-size: 5rem;
+      animation: bounce 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+    }
+
+    .hero-dog-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .hero-dog-row span {
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .hero-dog-row span:nth-child(2) { animation-delay: 0.2s; }
+    .hero-dog-row span:nth-child(3) { animation-delay: 0.4s; }
+    .hero-dog-row span:nth-child(4) { animation-delay: 0.6s; }
+    .hero-dog-row span:nth-child(5) { animation-delay: 0.8s; }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), 0 0 40px rgba(255, 215, 0, 0.4);
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #fff;
+      text-shadow: var(--text-shadow);
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+
+    .tap-hint {
+      margin-top: 1rem;
+      padding: 0.8rem 2rem;
+      border: 2px dashed rgba(255, 255, 255, 0.6);
+      border-radius: 50px;
+      font-size: 1rem;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.15);
+      text-shadow: var(--text-shadow);
+      animation: pulse-glow 2s ease-in-out infinite, fadeInUp 0.8s ease 0.4s both;
+    }
+
+    /* ── Main menu ── */
+    #menu {
+      gap: 2rem;
+      text-align: center;
+    }
+
+    #menu h2 {
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: 800;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .menu-dogs {
+      font-size: 2rem;
+      letter-spacing: 0.3rem;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      width: min(420px, 90vw);
+      animation: fadeInUp 0.6s ease 0.2s both;
+    }
+
+    .btn {
+      position: relative;
+      padding: 1.1rem 1.8rem;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .btn:hover::before { transform: translateX(100%); }
+
+    .btn:hover { transform: translateY(-4px) scale(1.02); }
+    .btn:active { transform: translateY(0) scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), #4f46e5);
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 40px rgba(79, 70, 229, 0.6);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--blue), #0891b2);
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-secondary:hover {
+      box-shadow: 0 12px 40px rgba(59, 130, 246, 0.6);
+    }
+
+    /* ── Question screen ── */
+    #question {
+      gap: 2rem;
+      text-align: center;
+    }
+
+    #question h2 {
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: 800;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    .question-dog {
+      font-size: 3.5rem;
+      animation: bounce 1.5s ease-in-out infinite;
+    }
+
+    .answers {
+      position: relative;
+      width: min(420px, 90vw);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      animation: fadeInUp 0.5s ease 0.15s both;
+    }
+
+    .runaway-slot {
+      position: relative;
+      min-height: 52px;
+      width: 100%;
+    }
+
+    .btn-answer {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+      width: 100%;
+    }
+
+    .btn-answer:hover {
+      box-shadow: 0 12px 35px rgba(16, 185, 129, 0.6);
+    }
+
+    .btn-runaway {
+      background: linear-gradient(135deg, #475569, #334155);
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      position: relative;
+      width: 100%;
+      transition: left 0.12s ease-out, top 0.12s ease-out;
+      z-index: 150;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-runaway.fleeing {
+      position: fixed;
+      width: auto;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      margin: 0;
+    }
+
+    .btn-back {
+      background: rgba(0, 0, 0, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      color: #fff;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.4rem;
+      margin-top: 1rem;
+      text-shadow: var(--text-shadow);
+    }
+
+    .btn-back:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── Option 2 troll screen ── */
+    #troll {
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .troll-dog {
+      font-size: 6rem;
+      animation: spin-dog 3s linear infinite;
+    }
+
+    #troll h2 {
+      font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+      animation: shake 0.5s ease infinite;
+    }
+
+    #troll p {
+      font-size: 1.1rem;
+      color: #fff;
+      text-shadow: var(--text-shadow);
+      max-width: 400px;
+      line-height: 1.6;
+    }
+
+    /* ── Celebration screen ── */
+    #celebration {
+      gap: 1.5rem;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    #celebration h2 {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 215, 0, 0.5);
+      animation: fadeInUp 0.5s ease;
+    }
+
+    .celebration-dogs {
+      font-size: 3rem;
+      animation: bounce 1s ease-in-out infinite;
+    }
+
+    #celebration p {
+      font-size: 1.2rem;
+      color: #fff;
+      text-shadow: var(--text-shadow);
+      animation: fadeInUp 0.5s ease 0.2s both;
+    }
+
+    /* ── Music toggle ── */
+    #music-toggle {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 200;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 215, 0, 0.5);
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    #music-toggle.visible { display: flex; }
+    #music-toggle:hover { transform: scale(1.1); background: rgba(255,215,0,0.2); }
+    #music-toggle.playing { animation: pulse-glow 1.5s ease-in-out infinite; }
+
+    /* ── Sparkle particles ── */
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      pointer-events: none;
+      z-index: 5;
+      animation: sparkle-fade 1.5s ease forwards;
+    }
+
+    @keyframes sparkle-fade {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0) translateY(-60px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating dogs -->
+  <div id="dog-layer"></div>
+
+  <!-- Fireworks -->
+  <canvas id="fireworks"></canvas>
+
+  <!-- Nhạc nền -->
+  <audio id="bgm" loop preload="auto">
+    <source src="assets/media.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Welcome / tap to start -->
+  <div id="welcome" class="screen">
+    <div class="hero-dog">🐕</div>
+    <div class="hero-dog-row">
+      <span>🐶</span><span>🦮</span><span>🐕‍🦺</span><span>🐩</span><span>🐾</span>
+    </div>
+    <h1>Chào mừng đến với<br/>Anh Đức Đẹp Zaii!</h1>
+    <p class="subtitle">Trang web dành riêng cho những người yêu chó 🐾</p>
+    <div class="tap-hint">👆 Bấm vào bất kỳ đâu để bắt đầu &amp; bật nhạc 🎵</div>
+  </div>
+
+  <!-- Main menu -->
+  <div id="menu" class="screen hidden">
+    <div class="menu-dogs">🐕 🐶 🐕 🐶 🐕</div>
+    <h2>Bạn muốn làm gì hôm nay?</h2>
+    <div class="btn-group glass-panel">
+      <button class="btn btn-primary" id="btn-option1">
+        ⭐ Đánh giá về Anh Đức đẹp zaii
+      </button>
+      <button class="btn btn-secondary" id="btn-option2">
+        😏 Bấm vào đây nếu bạn thấy bạn đẹp hơn anh Đức
+      </button>
+    </div>
+  </div>
+
+  <!-- Question 1 -->
+  <div id="question" class="screen hidden">
+    <div class="question-dog">🐕</div>
+    <h2>Bạn cảm thấy anh Đức thế nào?</h2>
+    <div class="answers glass-panel" id="answers-container">
+      <button class="btn btn-answer" id="btn-correct">
+        ✨ Đẹp zai, tốt bụng ✨
+      </button>
+      <div class="runaway-slot" id="runaway-slot">
+        <button class="btn btn-runaway" id="btn-runaway">
+          😐 Không có gì đáng nói
+        </button>
+      </div>
+    </div>
+    <button class="btn btn-back" id="btn-back-menu">← Quay lại</button>
+  </div>
+
+  <!-- Troll screen option 2 -->
+  <div id="troll" class="screen hidden">
+    <div class="troll-dog">🐕</div>
+    <h2>Ảo tưởng à?! 🤨</h2>
+    <p>
+      Anh Đức đẹp zaii là sự thật hiển nhiên của vũ trụ!<br/>
+      Không ai có thể đẹp hơn anh ấy được đâu! 🐶✨
+    </p>
+    <div class="menu-dogs">🐶 🐕 🐶 🐕 🐶</div>
+    <button class="btn btn-back" id="btn-back-troll" style="pointer-events:all;">← Thử lại đi</button>
+  </div>
+
+  <!-- Celebration -->
+  <div id="celebration" class="screen hidden">
+    <div class="celebration-dogs">🎉🐕🎉🐶🎉</div>
+    <h2>CHÚC MỪNG!<br/>Bạn chọn đúng rồi!</h2>
+    <p>Anh Đức thật sự đẹp zai &amp; tốt bụng! 🌟🐾</p>
+  </div>
+
+  <!-- Dog Question Screen -->
+  <div id="dog-question" class="screen hidden">
+    <div class="question-dog">🐕</div>
+    <h2>Bạn có phải là chó không?</h2>
+    <div class="answers glass-panel" id="dog-answers-container">
+      <button class="btn btn-answer" id="btn-dog-yes">
+        ✅ Phải
+      </button>
+      <div class="runaway-slot" id="dog-runaway-slot">
+        <button class="btn btn-runaway" id="btn-dog-no">
+          ❌ Không
+        </button>
+      </div>
+    </div>
+    <button class="btn btn-back" id="btn-back-dog">← Quay lại</button>
+  </div>
+
+  <!-- Pet Celebration Screen -->
+  <div id="pet-celebration" class="screen hidden">
+    <div class="celebration-dogs">🎉🐾🐕🐾🎉</div>
+    <h2>Chào mừng pet của anh Đức về nhà!</h2>
+    <p>🐕✨🐶</p>
+  </div>
+
+  <!-- Music toggle -->
+  <button id="music-toggle" title="Bật/tắt nhạc">🔇</button>
+
+  <script>
+    /* ── Config ── */
+    const DOG_EMOJIS = ['🐕','🐶','🦮','🐕‍🦺','🐩','🐾','🦴','🎾'];
+    const DOG_COUNT = 28;
+
+    /* ── DOM ── */
+    const screens = {
+      welcome: document.getElementById('welcome'),
+      menu: document.getElementById('menu'),
+      question: document.getElementById('question'),
+      troll: document.getElementById('troll'),
+      celebration: document.getElementById('celebration'),
+      dogQuestion: document.getElementById('dog-question'),
+      petCelebration: document.getElementById('pet-celebration'),
+    };
+    const bgm = document.getElementById('bgm');
+    const musicToggle = document.getElementById('music-toggle');
+    const fireworksCanvas = document.getElementById('fireworks');
+    const ctx = fireworksCanvas.getContext('2d');
+    const runawayBtn = document.getElementById('btn-runaway');
+    const runawaySlot = document.getElementById('runaway-slot');
+    const dogRunawayBtn = document.getElementById('btn-dog-no');
+    const dogRunawaySlot = document.getElementById('dog-runaway-slot');
+
+    let musicStarted = false;
+    let fireworksRunning = false;
+    let particles = [];
+    let rockets = [];
+
+    /* ── Spawn floating dogs ── */
+    function spawnDogs() {
+      const layer = document.getElementById('dog-layer');
+      for (let i = 0; i < DOG_COUNT; i++) {
+        const dog = document.createElement('div');
+        dog.className = 'floating-dog';
+        dog.textContent = DOG_EMOJIS[i % DOG_EMOJIS.length];
+        dog.style.left = Math.random() * 95 + '%';
+        dog.style.top = Math.random() * 95 + '%';
+        dog.style.setProperty('--size', (1.2 + Math.random() * 2.5) + 'rem');
+        dog.style.setProperty('--opacity', (0.15 + Math.random() * 0.25).toFixed(2));
+        dog.style.setProperty('--dur', (6 + Math.random() * 10) + 's');
+        dog.style.setProperty('--delay', (-Math.random() * 10) + 's');
+        layer.appendChild(dog);
+      }
+    }
+
+    /* ── Screen navigation ── */
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+    }
+
+    /* ── Music ── */
+    function startMusic() {
+      if (musicStarted) return;
+      musicStarted = true;
+      bgm.volume = 0.5;
+      bgm.play().then(() => {
+        musicToggle.classList.add('visible', 'playing');
+        musicToggle.textContent = '🎵';
+      }).catch(() => {
+        musicToggle.classList.add('visible');
+        musicToggle.textContent = '🔇';
+      });
+    }
+
+    musicToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (bgm.paused) {
+        bgm.play();
+        musicToggle.classList.add('playing');
+        musicToggle.textContent = '🎵';
+      } else {
+        bgm.pause();
+        musicToggle.classList.remove('playing');
+        musicToggle.textContent = '🔇';
+      }
+    });
+
+    /* ── Welcome tap ── */
+    document.getElementById('welcome').addEventListener('click', () => {
+      startMusic();
+      showScreen('menu');
+    });
+
+    /* ── Menu buttons ── */
+    document.getElementById('btn-option1').addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetRunawayBtn();
+      showScreen('question');
+    });
+
+    document.getElementById('btn-option2').addEventListener('click', (e) => {
+      e.stopPropagation();
+      console.log('btn-option2 clicked, screens:', screens);
+      resetDogRunawayBtn();
+      showScreen('dogQuestion');
+      console.log('showScreen dogQuestion called');
+    });
+
+    document.getElementById('btn-back-menu').addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetRunawayBtn();
+      showScreen('menu');
+    });
+
+    document.getElementById('btn-back-troll').addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetRunawayBtn();
+      resetDogRunawayBtn();
+      showScreen('dogQuestion');
+    });
+
+    /* ── Runaway button ── */
+    function resetRunawayBtn() {
+      runawayBtn.classList.remove('fleeing');
+      runawayBtn.style.left = '';
+      runawayBtn.style.top = '';
+      runawayBtn.style.width = '';
+      runawayBtn.style.maxWidth = '';
+      if (runawayBtn.parentElement !== runawaySlot) {
+        runawaySlot.appendChild(runawayBtn);
+      }
+    }
+
+    function getSafePosition(preferredX, preferredY) {
+      const pad = 16;
+      runawayBtn.classList.add('fleeing');
+      if (runawayBtn.parentElement !== document.body) {
+        document.body.appendChild(runawayBtn);
+      }
+
+      const w = runawayBtn.offsetWidth;
+      const h = runawayBtn.offsetHeight;
+      const maxX = window.innerWidth - w - pad;
+      const maxY = window.innerHeight - h - pad;
+
+      return {
+        x: Math.min(Math.max(pad, preferredX), Math.max(pad, maxX)),
+        y: Math.min(Math.max(pad, preferredY), Math.max(pad, maxY)),
+      };
+    }
+
+    function moveRunawayBtn(e) {
+      const pad = 16;
+      const w = runawayBtn.offsetWidth || 280;
+      const h = runawayBtn.offsetHeight || 52;
+      const maxX = window.innerWidth - w - pad;
+      const maxY = window.innerHeight - h - pad;
+
+      let newX = pad + Math.random() * Math.max(0, maxX - pad);
+      let newY = pad + Math.random() * Math.max(0, maxY - pad);
+
+      if (e) {
+        let attempts = 0;
+        while (attempts < 8 && Math.hypot(newX - e.clientX, newY - e.clientY) < 140) {
+          newX = pad + Math.random() * Math.max(0, maxX - pad);
+          newY = pad + Math.random() * Math.max(0, maxY - pad);
+          attempts++;
+        }
+      }
+
+      const pos = getSafePosition(newX, newY);
+      runawayBtn.style.left = pos.x + 'px';
+      runawayBtn.style.top = pos.y + 'px';
+    }
+
+    runawayBtn.addEventListener('mouseenter', moveRunawayBtn);
+    runawayBtn.addEventListener('mousemove', moveRunawayBtn);
+    runawayBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      moveRunawayBtn(e);
+    });
+
+    window.addEventListener('resize', () => {
+      if (!runawayBtn.classList.contains('fleeing')) return;
+      const left = parseFloat(runawayBtn.style.left) || 0;
+      const top = parseFloat(runawayBtn.style.top) || 0;
+      const pos = getSafePosition(left, top);
+      runawayBtn.style.left = pos.x + 'px';
+      runawayBtn.style.top = pos.y + 'px';
+    });
+
+    /* ── Dog Runaway Button ── */
+    function resetDogRunawayBtn() {
+      dogRunawayBtn.classList.remove('fleeing');
+      dogRunawayBtn.style.left = '';
+      dogRunawayBtn.style.top = '';
+      dogRunawayBtn.style.width = '';
+      dogRunawayBtn.style.maxWidth = '';
+      if (dogRunawayBtn.parentElement !== dogRunawaySlot) {
+        dogRunawaySlot.appendChild(dogRunawayBtn);
+      }
+    }
+
+    function getDogSafePosition(preferredX, preferredY) {
+      const pad = 16;
+      dogRunawayBtn.classList.add('fleeing');
+      if (dogRunawayBtn.parentElement !== document.body) {
+        document.body.appendChild(dogRunawayBtn);
+      }
+
+      const w = dogRunawayBtn.offsetWidth;
+      const h = dogRunawayBtn.offsetHeight;
+      const maxX = window.innerWidth - w - pad;
+      const maxY = window.innerHeight - h - pad;
+
+      return {
+        x: Math.min(Math.max(pad, preferredX), Math.max(pad, maxX)),
+        y: Math.min(Math.max(pad, preferredY), Math.max(pad, maxY)),
+      };
+    }
+
+    function moveDogRunawayBtn(e) {
+      const pad = 16;
+      const w = dogRunawayBtn.offsetWidth || 280;
+      const h = dogRunawayBtn.offsetHeight || 52;
+      const maxX = window.innerWidth - w - pad;
+      const maxY = window.innerHeight - h - pad;
+
+      let newX = pad + Math.random() * Math.max(0, maxX - pad);
+      let newY = pad + Math.random() * Math.max(0, maxY - pad);
+
+      if (e) {
+        let attempts = 0;
+        while (attempts < 8 && Math.hypot(newX - e.clientX, newY - e.clientY) < 140) {
+          newX = pad + Math.random() * Math.max(0, maxX - pad);
+          newY = pad + Math.random() * Math.max(0, maxY - pad);
+          attempts++;
+        }
+      }
+
+      const pos = getDogSafePosition(newX, newY);
+      dogRunawayBtn.style.left = pos.x + 'px';
+      dogRunawayBtn.style.top = pos.y + 'px';
+    }
+
+    dogRunawayBtn.addEventListener('mouseenter', moveDogRunawayBtn);
+    dogRunawayBtn.addEventListener('mousemove', moveDogRunawayBtn);
+    dogRunawayBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      moveDogRunawayBtn(e);
+    });
+
+    window.addEventListener('resize', () => {
+      if (!dogRunawayBtn.classList.contains('fleeing')) return;
+      const left = parseFloat(dogRunawayBtn.style.left) || 0;
+      const top = parseFloat(dogRunawayBtn.style.top) || 0;
+      const pos = getDogSafePosition(left, top);
+      dogRunawayBtn.style.left = pos.x + 'px';
+      dogRunawayBtn.style.top = pos.y + 'px';
+    });
+
+    /* ── Correct answer → fireworks ── */
+    document.getElementById('btn-correct').addEventListener('click', (e) => {
+      e.stopPropagation();
+      showScreen('celebration');
+      startFireworks();
+      spawnSparkles();
+    });
+
+    /* ── Dog Question Handlers ── */
+    document.getElementById('btn-dog-yes').addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetDogRunawayBtn();
+      showScreen('petCelebration');
+      startFireworks();
+      spawnSparkles();
+    });
+
+    document.getElementById('btn-back-dog').addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetDogRunawayBtn();
+      showScreen('menu');
+    });
+
+    /* ── Sparkles on click ── */
+    function spawnSparkles() {
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          const s = document.createElement('div');
+          s.className = 'sparkle';
+          s.style.left = (20 + Math.random() * 60) + 'vw';
+          s.style.top = (20 + Math.random() * 60) + 'vh';
+          s.style.background = ['#ffd700','#ff6b9d','#a855f7','#3b82f6'][Math.floor(Math.random()*4)];
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 1500);
+        }, i * 80);
+      }
+    }
+
+    document.body.addEventListener('click', (e) => {
+      if (screens.celebration.classList.contains('hidden') && screens.petCelebration.classList.contains('hidden')) return;
+      if (e.target.closest('button')) return;
+      spawnSparkles();
+    });
+
+    /* ── Fireworks engine ── */
+    function resizeCanvas() {
+      fireworksCanvas.width = window.innerWidth;
+      fireworksCanvas.height = window.innerHeight;
+    }
+
+    class Rocket {
+      constructor() {
+        this.x = Math.random() * fireworksCanvas.width;
+        this.y = fireworksCanvas.height;
+        this.targetY = Math.random() * fireworksCanvas.height * 0.5 + 50;
+        this.speed = 4 + Math.random() * 3;
+        this.hue = Math.random() * 360;
+        this.trail = [];
+      }
+      update() {
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > 8) this.trail.shift();
+        this.y -= this.speed;
+        return this.y <= this.targetY;
+      }
+      draw() {
+        this.trail.forEach((t, i) => {
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, 2, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${this.hue}, 100%, 70%, ${i / this.trail.length})`;
+          ctx.fill();
+        });
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = `hsl(${this.hue}, 100%, 70%)`;
+        ctx.fill();
+      }
+      explode() {
+        const count = 60 + Math.floor(Math.random() * 40);
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 / count) * i;
+          const speed = 2 + Math.random() * 5;
+          particles.push(new Particle(this.x, this.y, Math.cos(angle) * speed, Math.sin(angle) * speed, this.hue));
+        }
+      }
+    }
+
+    class Particle {
+      constructor(x, y, vx, vy, hue) {
+        this.x = x; this.y = y;
+        this.vx = vx; this.vy = vy;
+        this.hue = hue + Math.random() * 30 - 15;
+        this.alpha = 1;
+        this.decay = 0.008 + Math.random() * 0.012;
+        this.gravity = 0.04;
+        this.size = 2 + Math.random() * 2;
+      }
+      update() {
+        this.vx *= 0.98;
+        this.vy *= 0.98;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+        return this.alpha > 0;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsl(${this.hue}, 100%, 65%)`;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function startFireworks() {
+      if (fireworksRunning) return;
+      fireworksRunning = true;
+      fireworksCanvas.classList.add('active');
+      resizeCanvas();
+      animateFireworks();
+      const interval = setInterval(() => {
+        if (rockets.length < 5) rockets.push(new Rocket());
+      }, 400);
+      setTimeout(() => clearInterval(interval), 12000);
+    }
+
+    function animateFireworks() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+      ctx.fillRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+
+      rockets = rockets.filter(r => {
+        r.draw();
+        if (r.update()) { r.explode(); return false; }
+        return true;
+      });
+
+      particles = particles.filter(p => {
+        p.draw();
+        return p.update();
+      });
+
+      if (fireworksRunning) requestAnimationFrame(animateFireworks);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    /* ── Init ── */
+    spawnDogs();
+  </script>
+</body>
+</html>
