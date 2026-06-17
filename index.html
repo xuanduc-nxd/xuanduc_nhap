@@ -535,7 +535,6 @@
         </button>
       </div>
     </div>
-    <button class="btn btn-back" id="btn-back-dog">← Quay lại</button>
   </div>
 
   <!-- Pet Celebration Screen -->
@@ -818,12 +817,6 @@
       showScreen('petCelebration');
       startFireworks();
       spawnSparkles();
-    });
-
-    document.getElementById('btn-back-dog').addEventListener('click', (e) => {
-      e.stopPropagation();
-      resetDogRunawayBtn();
-      showScreen('menu');
     });
 
     /* ── Sparkles on click ── */
